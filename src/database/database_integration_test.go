@@ -40,7 +40,7 @@ func TestBaseDatabaseOperations(t *testing.T) {
 			sb.WriteString(fmt.Sprintf("failed to migrate the database: %v", err))
 			sb.WriteString("\n\nThis error may be caused by the test not waiting long enough for the database to be ready.")
 			sb.WriteString("\nTry increasing the sleep time in the `.env.integration` test.")
-			t.Fatalf(sb.String())
+			t.Fatal(sb.String())
 		}
 	}); !testResult {
 		t.Fatalf("Migration test failed")

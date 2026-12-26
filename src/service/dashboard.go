@@ -212,7 +212,7 @@ func GetMetrics(
 			sb.WriteString(fmt.Sprintf("\t[%d] %s\n", i+1, err))
 		}
 
-		return nil, fmt.Errorf(sb.String())
+		return nil, fmt.Errorf("%s", sb.String())
 	}
 
 	return &model.DashboardMetrics{

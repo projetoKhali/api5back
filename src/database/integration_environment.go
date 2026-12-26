@@ -3,6 +3,7 @@ package database
 import (
 	"context"
 	"fmt"
+	"net/netip"
 	"os"
 	"strconv"
 	"testing"
@@ -11,9 +12,9 @@ import (
 	"api5back/ent"
 	"api5back/ent/migrate"
 
-	"github.com/docker/docker/api/types/container"
-	"github.com/docker/go-connections/nat"
 	"github.com/joho/godotenv"
+	"github.com/moby/moby/api/types/container"
+	"github.com/moby/moby/api/types/network"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
 )
@@ -40,10 +41,10 @@ func startTestingDatabaseContainer(
 		Name:         "khali-api5-TI-postgres",
 		ExposedPorts: []string{"5432/tcp"},
 		HostConfigModifier: func(hc *container.HostConfig) {
-			hc.PortBindings = nat.PortMap{
-				"5432/tcp": []nat.PortBinding{{
-					HostIP:   "localhost",
-					HostPort: fmt.Sprintf("%d/tcp", credentials.Port.Value),
+			hc.PortBindings = network.PortMap{
+				network.MustParsePort("5432/tcp"): []network.PortBinding{{
+					HostIP:   netip.MustParseAddr("127.0.0.1"),
+					HostPort: strconv.Itoa(credentials.Port.Value),
 				}},
 			}
 		},
